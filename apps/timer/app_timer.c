@@ -1,18 +1,12 @@
+#include "generic.h"
+
+#include <stdio.h>
 #ifndef EMBEDDED_BUILD
-    #include <stdio.h>
-    #include <stdlib.h>
-#else
-    #include "printf.h"
-    #undef printf
+#include <stdlib.h>
 #endif
 
-#include "generic.h"
 #include "application/app_interface.h"
 #include "uapi/strat_os_sched.h"
-
-#ifdef EMBEDDED_BUILD
-    #define printf tfp_printf
-#endif
 
 #define TIMER_PERIOD_MS      1000U
 #define TIMER_END_SECONDS    100U

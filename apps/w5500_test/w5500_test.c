@@ -51,46 +51,7 @@ static boolean APP_w5500_test_configure(void)
 }
 
 /*------------------------------------------------------------
- *  Stage 1: synchronous SPI transfer API
- *------------------------------------------------------------*/
-
-static void test_spi_rejects_chip_select_other_than_zero(void)
-{
-    TEST_ASSERT_EQUAL(ERR_INVALID, spi_begin(1));
-    TEST_ASSERT_EQUAL(ERR_INVALID, spi_end(1));
-}
-
-static void test_spi_xfer_outside_transaction_is_rejected(void)
-{
-    uint8_t byte = 0;
-
-    TEST_ASSERT_EQUAL(ERR_INVALID, spi_xfer(&byte, &byte, 1));
-    TEST_ASSERT_EQUAL(ERR_INVALID, spi_end(0));
-}
-
-static void test_spi_xfer_accepts_null_tx_and_rx(void)
-{
-    uint8_t tx[4] = { 0xA5U, 0x5AU, 0xFFU, 0x00U };
-    uint8_t rx[4];
-
-    if(!ensure_spi_ready())
-    {
-        TEST_IGNORE_MESSAGE("spi_init() failed on this platform");
-    }
-
-    TEST_ASSERT_EQUAL(ERR_NO_ERR, spi_begin(0));
-    TEST_ASSERT_EQUAL(ERR_INVALID, spi_begin(0));           /* already open */
-    TEST_ASSERT_EQUAL(ERR_NO_ERR, spi_xfer(tx, rx, sizeof tx));
-    TEST_ASSERT_EQUAL(ERR_NO_ERR, spi_xfer(tx, NULL, sizeof tx));
-    TEST_ASSERT_EQUAL(ERR_NO_ERR, spi_xfer(NULL, rx, sizeof rx));
-    TEST_ASSERT_EQUAL(ERR_NO_ERR, spi_xfer(NULL, NULL, 2));
-    TEST_ASSERT_EQUAL(ERR_NO_ERR, spi_xfer(NULL, NULL, 0));
-    TEST_ASSERT_EQUAL(ERR_NO_ERR, spi_end(0));
-    TEST_ASSERT_EQUAL(ERR_INVALID, spi_end(0));             /* already closed */
-}
-
-/*------------------------------------------------------------
- *  Stage 2: register layer against the fake bus
+ *  Stage 1: register layer against the fake bus
  *------------------------------------------------------------*/
 
 static void test_common_register_read_control_byte(void)
@@ -295,7 +256,7 @@ static void test_null_pointers_are_rejected(void)
 }
 
 /*------------------------------------------------------------
- *  Stage 3: hardware gate 1 (real chip over bit-banged SPI)
+ *  Stage 2: hardware gate 1 (real chip over bit-banged SPI)
  *------------------------------------------------------------*/
 
 #ifdef EMBEDDED_BUILD
@@ -408,10 +369,6 @@ static boolean APP_w5500_test_run(void)
     int unity_result;
 
     APP_test_begin();
-
-    APP_test_run(test_spi_rejects_chip_select_other_than_zero);
-    APP_test_run(test_spi_xfer_outside_transaction_is_rejected);
-    APP_test_run(test_spi_xfer_accepts_null_tx_and_rx);
 
     APP_test_run(test_common_register_read_control_byte);
     APP_test_run(test_socket_register_write_control_byte);

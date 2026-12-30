@@ -6,7 +6,7 @@
  *      Implements bcm2xxx specific assert functionality
  */
 
-#include "printf.h"
+#include <stdio.h>
 
 /**********************************************************
  * 
@@ -19,6 +19,6 @@
 
  void PLATFORM_assert_failed(const char * msg)
  {
-     printf((char*)msg);
+     printf("%s", msg);
     //  exit(1); // TODO
  }

@@ -1,16 +1,15 @@
 /**********************************************************
  *
- *  bcm2xxx_mb.h
+ *  bcm2xx_mb.c
  *
  *  DESCRIPTION:
  *      BCM 283x Mailbox interface definitions
  *
  */
-
 #include "generic.h"
+#include <stdio.h>
 #include "bcm2xxx_mb.h"
 #include "peripherals/base.h"
-#include "printf.h"
 #include "utils.h"
 #include "../../drivers/usb/dwc2/dwc2.h"
 

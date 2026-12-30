@@ -187,6 +187,11 @@ uint8_t uart_recv(void)
     return( REG_AUX_BASE->mu_io & 0xFF );
 }
 
+boolean uart_is_rx_ready(void)
+{
+    return ((REG_AUX_BASE->mu_lsr & RX_READY_BIT) != 0) ? TRUE : FALSE;
+}
+
 
 /**********************************************************
  * 
@@ -207,7 +212,7 @@ void uart_send_string(char* str)
 
 /**********************************************************
  * 
- *  putc()
+ *  uart_putc()
  * 
  * 
  *  DESCRIPTION:
@@ -215,7 +220,7 @@ void uart_send_string(char* str)
  *
  */
 
-void putc (void* p, char c)
+void uart_putc (void* p, char c)
 {
     (void)p;
 	uart_send(c);

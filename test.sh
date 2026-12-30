@@ -49,17 +49,23 @@ fi
 
 WIN_IMG_PATH="$(wslpath -w "${IMG_PATH}")"
 WIN_ELF_PATH="$(wslpath -w "${ELF_PATH}")"
-PUTTY_SESSION="rpi_3b_plus__bcm2xxx_115200"
 
-powershell.exe -NoProfile -Command "if (-not (Test-Path 'D:\\')) { Write-Error 'D:\\ is not available'; exit 1 }"
+powershell.exe -NoProfile -Command '
+$drive = Get-CimInstance Win32_LogicalDisk |
+    Where-Object { $_.DeviceID -eq "D:" }
+if (-not (Test-Path -LiteralPath "D:\")) {
+    if ($null -eq $drive) {
+        Write-Error "D:\ is not available; Windows has no D: drive."
+    } elseif (($drive.DriveType -eq 2) -and [string]::IsNullOrWhiteSpace($drive.FileSystem)) {
+        Write-Error "D: is assigned to a removable device, but Windows reports no mounted media or filesystem."
+    } else {
+        Write-Error "D:\ exists as a drive letter but is not accessible."
+    }
+    exit 1
+}
+'
 powershell.exe -NoProfile -Command "Copy-Item -LiteralPath '${WIN_IMG_PATH}' -Destination 'D:\\kernel8.img' -Force"
 powershell.exe -NoProfile -Command "Copy-Item -LiteralPath '${WIN_ELF_PATH}' -Destination 'D:\\kernel8.elf' -Force"
 
 echo "Copied kernel8.img and kernel8.elf to D:\\"
-
-read -r -p "Press Enter to launch PuTTY session '${PUTTY_SESSION}'... " _
-
-powershell.exe -NoProfile -Command "if (-not (Get-Command putty.exe -ErrorAction SilentlyContinue)) { Write-Error 'putty.exe not found in PATH'; exit 1 }"
-powershell.exe -NoProfile -Command "Start-Process -FilePath 'putty.exe' -ArgumentList @('-load', '${PUTTY_SESSION}')"
-
-echo "PuTTY launched with session '${PUTTY_SESSION}'."
+bash ./launch_serial.sh

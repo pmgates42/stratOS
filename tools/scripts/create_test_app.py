@@ -21,8 +21,8 @@ APP_TEST_PLATFORM_CFLAGS = {
         '-DUNITY_EXCLUDE_DOUBLE',
         '-DUNITY_EXCLUDE_FLOAT_PRINT',
         '-DUNITY_EXCLUDE_SETJMP_H',
-        '-DUNITY_OUTPUT_CHAR(a)=putc(0,(char)(a))',
-        '-DUNITY_OUTPUT_CHAR_HEADER_DECLARATION=putc(void* p,char c)'
+        '-DUNITY_OUTPUT_CHAR(a)=uart_putc(0,(char)(a))',
+        '-DUNITY_OUTPUT_CHAR_HEADER_DECLARATION=uart_putc(void* p,char c)'
     ]
 }
 

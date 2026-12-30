@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    {
+      "name": "Ethernet: decode IPv4 header",
+      "args": [],
+      "description": "Run the Ethernet tests and break while decoding a complete frame: destination 10:11:12:13:14:15, source 20:21:22:23:24:25, EtherType 0x0800, payload aa bb.",
+      "file": "common\\uapi\\strat_os_net_ethernet.c",
+      "function": "STRAT_OS_NET_ETHERNET_decode",
+      "launch": "Build + Debug Ethernet Test App (WSL)"
+    }
+  ]
+}

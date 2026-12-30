@@ -12,13 +12,8 @@
  *
  */
 
-#ifdef EMBEDDED_BUILD
-#include "printf.h"
-#else
-#include <stdio.h>
-#endif
-
 #include "generic.h"
+#include <stdio.h>
 #include "peripherals/snsr/snsr.h"
 #include "peripherals/snsr/snsr_dist.h"
 #include "config.h"

@@ -1,24 +1,16 @@
 /* #define DEBUG_TEST */
 
+#include "generic.h"
+
+#include <stdio.h>
 #ifndef EMBEDDED_BUILD
-    #include <stdio.h>
-    #include <stdlib.h>
-#else
-    #include "printf.h"
-    #undef printf
-    #undef sprintf
+#include <stdlib.h>
 #endif
 
-#include "generic.h"
 #include "application/app_interface.h"
 #include "uapi/strat_os_sched.h"
 #include "peripherals/timer.h"
 #include "app_test.h"
-
-#ifdef EMBEDDED_BUILD
-    #define printf tfp_printf
-    #define sprintf tfp_sprintf
-#endif
 
 #if defined(DEBUG_TEST)
 #include "debug.h"
@@ -127,6 +119,7 @@ boolean APP_sched_configure(void)
     }
 
     g_test_finished = FALSE;
+    APP_test_begin();
     g_test_start_us = get_time_us();
 
     printf("\nInitializing scheduler with %u tasks\n", (unsigned int)list_cnt(app_tasks));
@@ -261,7 +254,6 @@ static void sched_rate_verifier_task(void)
 
     g_test_finished = TRUE;
 
-    APP_test_begin();
     APP_test_run(test_three_tasks_execute_at_configured_rate);
     unity_result = APP_test_end();
 

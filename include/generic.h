@@ -18,7 +18,9 @@
 #endif
 
 #ifdef EMBEDDED_BUILD
+#ifndef NULL
 #define NULL  0
+#endif
 #endif
 
 #define TRUE  1

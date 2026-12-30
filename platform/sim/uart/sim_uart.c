@@ -38,3 +38,8 @@ boolean uart_is_init(void)
 {
     return initialized;
 }
+
+boolean uart_is_rx_ready(void)
+{
+    return FALSE;
+}

@@ -16,12 +16,19 @@ def load_applications(apps_config):
         return json.load(config_file).get('applications', [])
 
 
-def select_application(apps_config):
+def select_application(apps_config, application_name=None):
     applications = load_applications(apps_config)
 
     names = [app.get('name') for app in applications if app.get('name')]
     if not names:
         raise SystemExit(f'No applications found in {apps_config}')
+
+    if application_name is not None:
+        for application in applications:
+            if application.get('name') == application_name:
+                return application
+        raise SystemExit(
+            f'Application "{application_name}" not found in {apps_config}')
 
     print('Available test applications:')
     for index, name in enumerate(names, start=1):
@@ -46,6 +53,7 @@ def select_application(apps_config):
 def main():
     parser = argparse.ArgumentParser(description='Select and build an application from an apps manifest.')
     parser.add_argument('--apps-config', default='test_apps/apps.json')
+    parser.add_argument('--app', help='Build this application without prompting.')
     parser.add_argument('--rebuild', action='store_true')
     parser.add_argument('--run', action='store_true')
     parser.add_argument('--platform')
@@ -58,7 +66,7 @@ def main():
     if not apps_config.exists():
         raise SystemExit(f'Applications config not found: {apps_config}')
 
-    application_config = select_application(apps_config)
+    application_config = select_application(apps_config, args.app)
     application = application_config['name']
     platforms = application_config.get('platforms') or [application_config.get('platform')]
     if args.platform:

@@ -10,7 +10,7 @@
  */
 
 #include "generic.h"
-#include "printf.h"
+#include <stdio.h>
 #include <stdarg.h>
 
 void debug_init(void)

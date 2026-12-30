@@ -13,9 +13,7 @@
 #include "bcm2xxx_timer.h"
 #include "vector.h"
 #include "peripherals/base.h"
-#include "uart.h"//todo remove after testing
-#include "debug.h"//todo remove after testing
-#include "printf.h"//todo remove after testing
+#include <stdio.h>
 
 /* Interrupt source defines*/
 

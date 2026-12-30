@@ -8,9 +8,10 @@
  *
  */
 
+#include "generic.h"
+#include <stdio.h>
 #include "peripherals/gpio.h"
 #include "bcm2xxx_gpio.h"
-#include "printf.h"
 #include "uart.h"
 #include <stdarg.h>
 
@@ -53,6 +54,12 @@ void debug_printf(const char* fmt, ...)
 {
     va_list ap;
     va_start(ap, fmt);
-    tfp_format(0, putc, (char*)fmt, ap);
+    vprintf(fmt, ap);
     va_end(ap);
+}
+
+int putchar(int c)
+{
+    uart_send((char)c);
+    return (unsigned char)c;
 }

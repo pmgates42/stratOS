@@ -5,8 +5,8 @@
  *  DESCRIPTION:
  *      Kernel boot procedures
  */
-
 #include "generic.h"
+#include <stdio.h>
 #include "cpu.h"
 #include "net.h"
 #include "uart.h"
@@ -18,7 +18,6 @@
 #include "peripherals/drivers/hc_sr04.h"
 #include "debug.h"
 #include "utils.h"
-#include "printf.h"
 #include "usb.h"
 #include "peripherals/spi.h"
 #include "config.h"
@@ -81,10 +80,6 @@ static void init(void)
     /* Initialize the foundational hardware modules */
     cpu_init();
     uart_init();
-
-    #ifdef EMBEDDED_BUILD
-	init_printf(0, putc);
-    #endif
 
     debug_init();
     irq_init();

@@ -9,5 +9,6 @@ build
 
 # user alias overrides
 alias.json
+test.local.ini
 
 *.pyc

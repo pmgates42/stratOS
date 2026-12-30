@@ -16,12 +16,11 @@
  *      StratOS usb_hcd.h file.
  * 
  */
-
 #include "generic.h"
+#include <stdio.h>
 #include "utils.h"
 #include "usb.h"
 #include "dwc2.h"
-#include "printf.h"
 #include "irq.h"
 
 

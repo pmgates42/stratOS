@@ -20,6 +20,24 @@
             "problemMatcher": []
         },
         {
+            "label": "default_hw_build",
+            "type": "shell",
+            "command": "wsl",
+            "args": [
+                "bash",
+                "-lc",
+                "bash ./hw_build.sh"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "build selected test app",
             "type": "shell",
             "command": "wsl",
@@ -35,6 +53,20 @@
             "problemMatcher": []
         },
         {
+            "label": "launch PuTTY serial session",
+            "type": "shell",
+            "command": "wsl",
+            "args": [
+                "bash",
+                "-lc",
+                "bash ./launch_serial.sh"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        },
+        {
             "label": "build selected test app for debug",
             "type": "shell",
             "command": "wsl",
@@ -42,6 +74,21 @@
                 "bash",
                 "-lc",
                 "python3 tools/scripts/build_test_app.py --apps-config test_apps/apps.json --platform win-sim --debug-output build/win-sim/debug_test_app"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": "build",
+            "problemMatcher": []
+        },
+        {
+            "label": "build net_ethernet_test for debug",
+            "type": "shell",
+            "command": "wsl",
+            "args": [
+                "bash",
+                "-lc",
+                "python3 tools/scripts/build_test_app.py --apps-config test_apps/apps.json --app net_ethernet_test --platform win-sim --debug-output build/win-sim/debug_test_app"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"

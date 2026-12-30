@@ -5,8 +5,9 @@
 
 void APP_test_setup(void);
 void APP_test_teardown(void);
+void APP_test_platform_startup(void);
 
-#define APP_test_begin() UnityBegin(__FILE__)
+#define APP_test_begin() (APP_test_platform_startup(), UnityBegin(__FILE__))
 #define APP_test_run(test_function) RUN_TEST(test_function, __LINE__)
 #define APP_test_end() UnityEnd()
 

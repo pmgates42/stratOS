@@ -19,11 +19,22 @@ Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
 */
 
+#include <stdio.h>
 #include "printf.h"
 
 typedef void (*putcf) (void*,char);
-static putcf stdout_putf;
-static void* stdout_putp;
+
+typedef struct
+{
+    int count;
+} output_counter_t;
+
+static void count_putc(void *context, char c)
+{
+    output_counter_t *output = (output_counter_t *)context;
+    putchar((unsigned char)c);
+    output->count++;
+}
 
 
 #ifdef PRINTF_LONG_SUPPORT
@@ -95,9 +106,9 @@ static int a2d(char ch)
     else return -1;
     }
 
-static char a2i(char ch, char** src,int base,int* nump)
+static char a2i(char ch, const char** src,int base,int* nump)
     {
-    char* p= *src;
+    const char* p= *src;
     int num=0;
     int digit;
     while ((digit=a2d(ch))>=0) {
@@ -123,7 +134,7 @@ static void putchw(void* putp,putcf putf,int n, char z, char* bf)
         putf(putp,ch);
     }
 
-void tfp_format(void* putp,putcf putf,char *fmt, va_list va)
+void tfp_format(void* putp,putcf putf,const char *fmt, va_list va)
     {
     char bf[12];
 
@@ -202,19 +213,27 @@ void tfp_format(void* putp,putcf putf,char *fmt, va_list va)
     }
 
 
-void init_printf(void* putp,void (*putf) (void*,char))
-    {
-    stdout_putf=putf;
-    stdout_putp=putp;
-    }
+int vprintf(const char *fmt, va_list va)
+{
+    output_counter_t output;
 
-void tfp_printf(char *fmt, ...)
-    {
+    output.count = 0;
+    tfp_format(&output, count_putc, fmt, va);
+
+    return output.count;
+}
+
+int printf(const char *fmt, ...)
+{
     va_list va;
-    va_start(va,fmt);
-    tfp_format(stdout_putp,stdout_putf,fmt,va);
+    int result;
+
+    va_start(va, fmt);
+    result = vprintf(fmt, va);
     va_end(va);
-    }
+
+    return result;
+}
 
 static void putcp(void* p,char c)
     {
@@ -223,7 +242,7 @@ static void putcp(void* p,char c)
 
 
 
-void tfp_sprintf(char* s,char *fmt, ...)
+void tfp_sprintf(char* s,const char *fmt, ...)
     {
     va_list va;
     va_start(va,fmt);

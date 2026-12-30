@@ -16,6 +16,7 @@
                 "-ffreestanding",
                 "-Iinclude",
                 "-Iinclude/public",
+                "-Iinclude",
                 "-mgeneral-regs-only"
             ],
             "ldflags": [],

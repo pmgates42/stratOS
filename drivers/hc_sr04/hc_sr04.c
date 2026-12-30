@@ -9,13 +9,13 @@
  */
 
 #include "generic.h"
+#include <stdio.h>
 #include "config.h"
 #include "peripherals/gpio.h"
 #include "peripherals/drivers/hc_sr04.h"
 #include "peripherals/snsr/snsr.h"
 #include "debug.h"
 #include "utils.h"
-#include "printf.h"
 
 typedef struct
 {
