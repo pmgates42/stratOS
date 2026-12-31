@@ -178,7 +178,7 @@ void gpio_set(uint32_t pin)
     {
         return;
     }
-    REG_GPIO_BASE->output_set.data[data_idx] |= ( 1 << ( pin % GPIO_REG_BITS ) );
+    REG_GPIO_BASE->output_set.data[data_idx] = ( 1 << ( pin % GPIO_REG_BITS ) );
 }
 
 /**********************************************************
@@ -202,7 +202,7 @@ void gpio_clr(uint32_t pin)
         return;
     }
 
-    REG_GPIO_BASE->output_clear.data[data_idx] |= ( 1 << ( pin % GPIO_REG_BITS) );
+    REG_GPIO_BASE->output_clear.data[data_idx] = ( 1 << ( pin % GPIO_REG_BITS) );
 }
 
 /**********************************************************

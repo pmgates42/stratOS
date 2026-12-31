@@ -1,15 +1,11 @@
 # w5500_test
 
-Unity test app for the WIZnet W5500 Lite Ethernet module driver
-(`drivers/w5500/`). Built from `test_apps/apps.json` for both platforms:
+BCM-only Unity hardware test app for the WIZnet W5500 Lite Ethernet module
+driver (`drivers/w5500/`). Built from `test_apps/apps.json` for `bcm2xxx`
+(Raspberry Pi 3B+). Tests use the real chip via `w5500_bus_from_spi()`.
 
-- `win-sim`: register layer, reset and init are exercised against
-  `w5500_fake_bus.{c,h}`, a software model of the chip. Build and run with
-  `python3 strat_build.py w5500_test --apps-config test_apps/apps.json --platform win-sim`
-  then `timeout -s INT 10 stdbuf -o0 ./build/win-sim/w5500_test` (the sim never
-  exits on its own). Hardware-only tests report `IGNORE`.
-- `bcm2xxx` (Raspberry Pi 3B+): the same tests plus the hardware gates from
-  `W5500_DRIVER_PLAN.md`; flash with `test.sh w5500_test`.
+The app checks `VERSIONR` (`0x04`) and W5500 initialization (including the
+MACRAW socket). The PHY link check is ignored when the cable is unplugged.
 
 The first hardware test is a `VERSIONR` read (expect `0x04`), which proves
 power, SPI wiring, and the bit-banged transaction before any MACRAW work.

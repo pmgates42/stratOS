@@ -93,6 +93,9 @@ running.
 - `platform/bcm2xxx/bcm_2xxx_spi.c`: pin table moved to the USB-end GPIOs
   (CS0=16, SCLK=21, MOSI=20, MISO=19) and gained a module column; registers
   RST (GPIO 26, output) and INT (GPIO 13, input) under `NET_HW`.
+- For the physical `spi_test` MOSI-to-MISO loopback gate, disconnect the
+  W5500-side MI/MISO connection and wire the Pi-side MISO input to the MOSI
+  output net. Restore the W5500 MI connection after the loopback test.
 - `apps/w5500_test/`: scaffolded on-target test app (bcm2xxx only) via
   `tools/scripts/create_test_app.py`. Wiring diagrams live in
   `apps/w5500_test/docs/` (`wiring_bench.png` is the bench orientation).

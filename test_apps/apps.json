@@ -168,17 +168,9 @@
         {
             "name": "w5500_test",
             "output_name": "w5500_test",
-            "platforms": [
-                "win-sim",
-                "bcm2xxx"
-            ],
+            "platform": "bcm2xxx",
             "test_framework": "app_test",
             "platform_config": {
-                "win-sim": {
-                    "cflags": [
-                        "-DUNITY_EXCLUDE_STDINT_H"
-                    ]
-                },
                 "bcm2xxx": {
                     "cflags": [
                         "-DUNITY_EXCLUDE_STDINT_H",
@@ -192,12 +184,10 @@
                 }
             },
             "sources": [
-                "apps/w5500_test/w5500_test.c",
-                "apps/w5500_test/w5500_fake_bus.c"
+                "apps/w5500_test/w5500_test.c"
             ],
             "includes": [
-                "drivers/w5500",
-                "apps/w5500_test"
+                "drivers/w5500"
             ]
         },
         {
